@@ -45,7 +45,8 @@ def run_stage(name, script_path, project_root):
         cwd=project_root,
         capture_output=True,
         text=True,
-        encoding="utf-8"
+        encoding="utf-8",
+        errors="replace"
     )
     
     # Print the output summary (last few lines of stdout)

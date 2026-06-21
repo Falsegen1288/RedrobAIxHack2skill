@@ -12,7 +12,7 @@ import orjson
 import json
 import csv
 from tqdm import tqdm
-from data_loader import load_all_to_memory, load_sample
+from utils.data_loader import load_all_to_memory, load_sample
 from honeypot_rules import evaluate_candidate
 
 def run_scan(
@@ -31,8 +31,8 @@ def run_scan(
     Returns summary statistics dict.
     """
     if use_sample:
-        print("Running on sample_candidates.json (50 candidates)...")
-        candidates = load_sample("sample_candidates.json")
+        print("Running on samples/sample_candidates.json (50 candidates)...")
+        candidates = load_sample()
     else:
         print(f"Running on dataset: {input_path}")
         candidates = load_all_to_memory(input_path)

@@ -12,10 +12,10 @@ from pathlib import Path
 os.chdir(Path(__file__).resolve().parent)
 
 # Load the real Stage 3 output CSV (which has flat columns)
-df = pd.read_csv('candidates_stage3_scored.csv')
+df = pd.read_csv('../stage3/candidates_stage3_scored.csv')
 # Filter to qualified candidates only
 df_qual = df[df['QUALIFICATION_ZONE'] == 'QUALIFIED'].copy()
-print(f"Loaded {len(df_qual)} qualified candidates from candidates_stage3_scored.csv")
+print(f"Loaded {len(df_qual)} qualified candidates from stage3/candidates_stage3_scored.csv")
 
 def safe_str(val):
     if val is None or (isinstance(val, float) and np.isnan(val)):
@@ -71,7 +71,7 @@ JD_QUERY = (
 # We can load the clean records from stage3_clean.jsonl and map them by candidate_id to be safe
 import json
 candidates_map = {}
-with open('stage3_clean.jsonl', 'r', encoding='utf-8') as f:
+with open('../stage3/stage3_clean.jsonl', 'r', encoding='utf-8') as f:
     for line in f:
         line = line.strip()
         if line:

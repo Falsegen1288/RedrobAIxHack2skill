@@ -24,8 +24,8 @@ import gc
 import statistics
 import psutil
 
-JSONL_PATH = "candidates.jsonl"
-SAMPLE_PATH = "sample_candidates.json"
+JSONL_PATH = "../candidates.jsonl"
+SAMPLE_PATH = "../samples/sample_candidates.json"
 N_RUNS = 3
 
 
@@ -136,7 +136,23 @@ if __name__ == "__main__":
     print("BENCHMARK RESULTS SUMMARY")
     print("="*60)
 
-    from tabulate import tabulate
+    try:
+        from tabulate import tabulate
+    except ImportError:
+        def tabulate(rows, headers=None):
+            if not rows:
+                return ""
+            col_widths = [max(len(str(val)) for val in col) for col in zip(*(rows + ([headers] if headers else [])))]
+            line = "+-" + "-+-".join("-" * w for w in col_widths) + "-+"
+            result = []
+            if headers:
+                result.append(line)
+                result.append("| " + " | ".join(str(val).ljust(w) for val, w in zip(headers, col_widths)) + " |")
+                result.append(line.replace("+", "|")) # separator line
+            for row in rows:
+                result.append("| " + " | ".join(str(val).ljust(w) for val, w in zip(row, col_widths)) + " |")
+            result.append(line)
+            return "\n".join(result)
     table = [[
         r["parser"],
         f"{r['median_time_sec']:.3f}s",

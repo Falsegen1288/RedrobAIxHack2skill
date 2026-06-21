@@ -52,7 +52,7 @@ def load_results(path="honeypot_scan_results.json"):
 def load_raw_candidates():
     """Build a lookup dict of candidate_id -> full candidate dict."""
     lookup = {}
-    paths_to_try = ["stage1_clean.jsonl", "candidates.jsonl", "sample_candidates.json"]
+    paths_to_try = ["../stage1/stage1_clean.jsonl", "../candidates.jsonl", "../samples/sample_candidates.json"]
     
     found_path = None
     for p in paths_to_try:

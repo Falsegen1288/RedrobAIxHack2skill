@@ -1,9 +1,6 @@
 import os
 from pathlib import Path
 
-# Change working directory to the directory of this script to resolve paths correctly
-os.chdir(Path(__file__).resolve().parent)
-
 import math
 from typing import Dict, Any, List, Tuple
 from datetime import datetime

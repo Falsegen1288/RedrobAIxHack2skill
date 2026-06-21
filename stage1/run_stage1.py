@@ -46,8 +46,8 @@ def load_candidates(path: str, use_sample: bool = False):
     parse_errors = []
 
     if use_sample:
-        print(f"Loading sample from sample_candidates.json...")
-        with open("../sample_candidates.json", "rb") as f:
+        print(f"Loading sample from samples/sample_candidates.json...")
+        with open("../samples/sample_candidates.json", "rb") as f:
             candidates = orjson.loads(f.read())
         print(f"Loaded {len(candidates)} sample candidates.")
         return candidates, parse_errors

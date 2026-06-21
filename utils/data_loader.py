@@ -1,8 +1,8 @@
 import os
 from pathlib import Path
 
-# Change working directory to the directory of this script to resolve paths correctly
-os.chdir(Path(__file__).resolve().parent)
+# Change working directory to the project root to resolve paths correctly
+os.chdir(Path(__file__).resolve().parent.parent)
 
 import orjson
 import json
@@ -23,6 +23,7 @@ def stream_candidates(jsonl_path: str) -> Iterator[Dict[str, Any]]:
     Yields each candidate as a dict. Skips and logs malformed rows.
     """
     path = Path(jsonl_path)
+    print(f"[DEBUG] stream_candidates - CWD: {os.getcwd()} | path: {path} | resolved: {path.resolve()} | exists: {path.exists()}")
     if not path.exists():
         raise FileNotFoundError(f"Cannot find {jsonl_path}")
     
@@ -38,7 +39,7 @@ def stream_candidates(jsonl_path: str) -> Iterator[Dict[str, Any]]:
                 continue
 
 
-def load_sample(sample_path: str = "sample_candidates.json") -> List[Dict[str, Any]]:
+def load_sample(sample_path: str = "samples/sample_candidates.json") -> List[Dict[str, Any]]:
     """Load the 50-candidate sample file for development and benchmarking."""
     with open(sample_path, "rb") as f:
         return orjson.loads(f.read())

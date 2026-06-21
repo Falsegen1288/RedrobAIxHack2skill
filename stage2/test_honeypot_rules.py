@@ -1,10 +1,13 @@
-import os
+import os, sys
 from pathlib import Path
 
-# Change working directory to the directory of this script to resolve paths correctly
-os.chdir(Path(__file__).resolve().parent)
+# Set working directory to project root and add to path
+_SCRIPT_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _SCRIPT_DIR.parent
+os.chdir(_PROJECT_ROOT)
+sys.path.insert(0, str(_PROJECT_ROOT))
 
-from data_loader import load_sample
+from utils.data_loader import load_sample
 from honeypot_rules import evaluate_candidate
 
 try:

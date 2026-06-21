@@ -27,8 +27,10 @@ stage6/stage6_reasoned.csv
 stage7/stage7_clean.jsonl
 
 # Benchmarks & other intermediate data
-benchmark_corpus.pkl
-ground_truth_proxy.pkl
+stage4/benchmark_corpus.pkl
+stage4/ground_truth_proxy.pkl
+stage4/benchmark_results.json
+stage1/benchmark_parser_results.json
 
 # Input data (provided by organizers, too large for git)
 candidates.jsonl

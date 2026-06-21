@@ -628,13 +628,13 @@ def main():
 
     # Determine input source
     if use_sample:
-        input_path = "../sample_candidates.json"
+        input_path = "../samples/sample_candidates.json"
         print(f"Mode: SAMPLE ({input_path})")
     else:
         input_path = "../candidates.jsonl"
         if not Path(input_path).exists():
-            print(f"WARNING: {input_path} not found. Falling back to ../sample_candidates.json")
-            input_path = "../sample_candidates.json"
+            print(f"WARNING: {input_path} not found. Falling back to ../samples/sample_candidates.json")
+            input_path = "../samples/sample_candidates.json"
         print(f"Mode: FULL ({input_path})")
 
     # Load candidates

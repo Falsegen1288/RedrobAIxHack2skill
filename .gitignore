@@ -1,0 +1,48 @@
+# Large intermediate data (reproducible from candidates.jsonl)
+stage1/candidates_flat.csv
+stage1/candidates_eda_enriched.csv
+stage1/stage1_clean.jsonl
+stage1/stage1_validation.json
+stage1/stage1_profile.json
+stage1/stage1_summary.yaml
+stage1/stage1_malformed.jsonl
+stage2/stage2_clean.jsonl
+stage2/honeypot_scan_results.json
+stage2/honeypot_flagged.csv
+stage2/honeypot_scan_stats.json
+stage2/candidates_stage2_scored.csv
+stage2/hitl_gate1_decisions.yaml
+stage3/stage3_clean.jsonl
+stage3/candidates_stage3_scored.csv
+stage4/stage4_clean.jsonl
+stage4/candidates_stage4_scored.csv
+stage4/thread_config.json
+stage4/embed_metadata.json
+stage4/candidate_embeddings.npy
+stage4/candidate_ids.json
+stage4/online_timing.json
+stage4/ranked_results.csv
+stage5/stage5_scored.csv
+stage6/stage6_reasoned.csv
+stage7/stage7_clean.jsonl
+
+# Benchmarks & other intermediate data
+benchmark_corpus.pkl
+ground_truth_proxy.pkl
+
+# Input data (provided by organizers, too large for git)
+candidates.jsonl
+candidates.jsonl.gz
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Cache / IDE
+.cache/
+models/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

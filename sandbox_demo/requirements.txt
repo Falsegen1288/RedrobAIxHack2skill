@@ -9,3 +9,4 @@ sentence-transformers>=2.2.0
 torch>=2.0.0
 pyyaml>=6.0.0
 audioop-lts; python_version >= '3.13'
+huggingface_hub<1.0.0

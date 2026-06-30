@@ -11,3 +11,5 @@ pyyaml>=6.0.0
 audioop-lts; python_version >= '3.13'
 huggingface_hub<1.0.0
 pydantic==2.10.6
+fastapi<0.112.0
+starlette<0.36.0

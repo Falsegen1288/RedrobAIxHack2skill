@@ -1,4 +1,4 @@
-gradio>=4.0.0
+gradio==4.44.1
 orjson>=3.9.0
 pandas>=2.0.0
 numpy>=1.25.0

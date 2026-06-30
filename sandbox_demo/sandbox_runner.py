@@ -160,7 +160,7 @@ def run_in_memory_pipeline(candidates: list, k: int, progress=None):
     # ---------------------------------------------------------
     # STAGE 1 & 1b: Validation & Flattening
     # ---------------------------------------------------------
-    if progress:
+    if progress is not None:
         progress(0.1, desc="Stage 1: Validating and flattening candidate profiles...")
     
     schema_path = DEMO_DIR / "candidate_schema.json"
@@ -191,7 +191,7 @@ def run_in_memory_pipeline(candidates: list, k: int, progress=None):
     # ---------------------------------------------------------
     # STAGE 1c: Enrichment
     # ---------------------------------------------------------
-    if progress:
+    if progress is not None:
         progress(0.2, desc="Stage 1c: Enriching candidate features...")
     df = enrich_dataframe(df)
     
@@ -233,7 +233,7 @@ def run_in_memory_pipeline(candidates: list, k: int, progress=None):
     # ---------------------------------------------------------
     # STAGE 2: Honeypot Scan
     # ---------------------------------------------------------
-    if progress:
+    if progress is not None:
         progress(0.4, desc="Stage 2: Executing 35 honeypot rules...")
         
     signal_funcs = [
@@ -346,7 +346,7 @@ def run_in_memory_pipeline(candidates: list, k: int, progress=None):
     # ---------------------------------------------------------
     # STAGE 3: Qualification fit
     # ---------------------------------------------------------
-    if progress:
+    if progress is not None:
         progress(0.6, desc="Stage 3: Running 15 qualification checks...")
         
     # Initialize Q columns
@@ -427,7 +427,7 @@ def run_in_memory_pipeline(candidates: list, k: int, progress=None):
     # ---------------------------------------------------------
     # STAGE 4: Semantic Retrieval (on CPU)
     # ---------------------------------------------------------
-    if progress:
+    if progress is not None:
         progress(0.75, desc="Stage 4: Performing semantic retrieval on CPU...")
         
     profiles_by_id = {c["candidate_id"]: c for c in clean_candidates}
@@ -482,7 +482,7 @@ def run_in_memory_pipeline(candidates: list, k: int, progress=None):
     # ---------------------------------------------------------
     # STAGE 5: Behavioral Scoring
     # ---------------------------------------------------------
-    if progress:
+    if progress is not None:
         progress(0.85, desc="Stage 5: Computing behavioral & composite scores...")
         
     candidate_ids = list(df_qualified["candidate_id"])
@@ -564,7 +564,7 @@ def run_in_memory_pipeline(candidates: list, k: int, progress=None):
     # ---------------------------------------------------------
     # STAGE 6: Reasoning Generation
     # ---------------------------------------------------------
-    if progress:
+    if progress is not None:
         progress(0.95, desc="Stage 6: Generating factual reasoning justifications...")
         
     reasoning_texts = []

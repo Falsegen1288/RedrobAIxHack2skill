@@ -159,7 +159,7 @@ body {
 # -----------------------------------------------------------------------------
 # Gradio Interface Blocks
 # -----------------------------------------------------------------------------
-with gr.Blocks(title="Sandbox Web App Demo") as demo:
+with gr.Blocks(theme=theme, css=css, title="Sandbox Web App Demo") as demo:
     
     with gr.Row():
         gr.HTML(
@@ -241,4 +241,4 @@ with gr.Blocks(title="Sandbox Web App Demo") as demo:
     )
 
 if __name__ == "__main__":
-    demo.launch(server_name="0.0.0.0", server_port=7860, share=False, theme=theme, css=css)
+    demo.launch(server_name="0.0.0.0", server_port=7860, share=False)
